@@ -12,19 +12,55 @@ Researchers and owners interact **only through the platform, under pseudonyms**,
 
 ## Tech stack
 
-- React / Next.js
+- Next.js, React, TypeScript
+- TanStack Query, React Hook Form with zod, Tailwind CSS, Radix UI
+- three.js for the first page
 - Talks to the backend over REST (see [api](https://github.com/dataset-provenance-platform/api))
 
-## Getting started (planned)
+## Getting started
 
-Implementation is in progress. Intended steps:
+You need Node.js 22.13 or newer and a running API. The easiest way to start everything is
+`python3 deploy/setup.py` in the [api](https://github.com/dataset-provenance-platform/api) repository.
 
 ```bash
-npm install
+npm ci
+cp .env.example .env     # API_URL: the address of the backend
 npm run dev
 ```
 
-A `.env.example` will document the backend API URL and other settings.
+| Check | Command |
+|---|---|
+| Types, lint, unit tests | `npm run typecheck && npm run lint && npm test` |
+| Format all files | `npm run format` |
+| Production build | `npm run build` |
+| End-to-end tests | see below |
+
+`src/lib/api/schema.d.ts` is generated from `openapi.json`. Do not edit it: export the document from
+the API and run `npm run generate-api`.
+
+### End-to-end tests
+
+They use the browser against the whole platform and run real training on three nodes. Start it with
+`python3 deploy/setup.py` in `api`, then:
+
+```bash
+npx playwright install chromium     # or E2E_BROWSER=chrome with an installed Chrome, or firefox
+npm run e2e
+```
+
+## Structure
+
+| Folder | Content |
+|---|---|
+| `src/app` | Routes. Each page only sets its title and renders one feature component |
+| `src/features/<feature>` | Screens, queries and rules of one feature |
+| `src/features/landing` | The public first page with its 3D scene |
+| `src/components/ui` | Shared parts: forms, tables, dialogs, state labels |
+| `src/lib` | API client, field rules, formatting |
+| `src/proxy.ts` | Passes `/api` on to the backend, so the browser uses one address only |
+
+TanStack Query holds everything that comes from the backend. Filters and page numbers live in the
+address. The menu hides pages of other roles, but only the backend decides what is permitted.
 
 ---
 
