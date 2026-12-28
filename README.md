@@ -5,7 +5,7 @@ Frontend web application for the **Dataset Provenance & Licensing Platform**.
 It provides the interfaces for the three roles:
 
 - **Dataset owners** — register datasets and metadata, set license and use conditions, and approve or reject access requests.
-- **Researchers** — search the catalogue, review licenses, and submit access requests describing the intended research use.
+- **Researchers** — search the catalogue, review licenses, submit access requests describing the intended research use, and train an installed model or one that they design themselves.
 - **Administrators** — manage users and monitor platform activity.
 
 Researchers and owners interact **only through the platform, under pseudonyms**, so neither side sees the other's identity. The catalogue shows a pseudonymous owner reference rather than a real identity.
