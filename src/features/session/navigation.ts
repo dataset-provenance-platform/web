@@ -46,6 +46,7 @@ export const menu: Record<Role, Group[]> = {
     {
       title: "Training",
       items: [
+        { href: "/models", label: "My models", icon: "model" },
         { href: "/jobs", label: "Training jobs", icon: "jobs" },
         { href: "/jobs/new", label: "Create training job", icon: "add" },
       ],
@@ -97,6 +98,7 @@ const areas: [string, Role[]][] = [
   ["/incoming", ["Dataset Owner"]],
   ["/requests", ["Researcher"]],
   ["/jobs", ["Researcher"]],
+  ["/models", ["Researcher"]],
 ];
 
 /** Hides pages of other roles. The backend checks every operation again. */

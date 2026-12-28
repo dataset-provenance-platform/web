@@ -7,7 +7,7 @@ import { QueryView } from "@/components/ui/query-view";
 import { State } from "@/components/ui/state";
 import { RowTitle } from "@/components/ui/table";
 import { useOwnNodes } from "@/features/datasets/queries";
-import { useIncomingRequests } from "@/features/requests/queries";
+import { useIncomingRequests, useModelQuestions } from "@/features/requests/queries";
 import { plural } from "@/lib/format";
 
 import type { Board } from "./dashboard";
@@ -16,8 +16,11 @@ import { Breakdown, Headline, PanelLink, Shortlist } from "./parts";
 
 export function OwnerDashboard({ board }: { board: Board }) {
   const waiting = useIncomingRequests({ page: 1, state: "Pending" });
+  const questions = useModelQuestions();
   const nodes = useOwnNodes();
-  const count = board.requests.Pending ?? 0;
+  const asked = questions.data?.items ?? [];
+  const requests = board.requests.Pending ?? 0;
+  const count = requests + (questions.data?.total ?? 0);
   return (
     <>
       <Headline
@@ -30,7 +33,7 @@ export function OwnerDashboard({ board }: { board: Board }) {
         actions={
           <>
             {count > 0 && (
-              <ButtonLink href="/incoming?state=Pending" look="primary">
+              <ButtonLink href={requests ? "/incoming?state=Pending" : "/incoming"} look="primary">
                 Review requests
               </ButtonLink>
             )}
@@ -49,7 +52,7 @@ export function OwnerDashboard({ board }: { board: Board }) {
           <QueryView query={waiting}>
             {(data) => (
               <Shortlist
-                rows={data.items.slice(0, 4)}
+                rows={[...data.items, ...asked].slice(0, 4)}
                 rowKey={(item) => item.id}
                 empty="New access requests from researchers appear here."
               >
@@ -57,7 +60,11 @@ export function OwnerDashboard({ board }: { board: Board }) {
                   <RowTitle
                     href={`/incoming/${item.id}`}
                     datasetId={item.datasetId}
-                    note={`${item.researcherPseudonym} asks for ${plural(item.requestedDays, "day")}, ${item.trainingMode}`}
+                    note={
+                      item.state === "Pending"
+                        ? `${item.researcherPseudonym} asks for ${plural(item.requestedDays, "day")}, ${item.trainingMode}`
+                        : `${item.researcherPseudonym} asks to train a model of their own`
+                    }
                   >
                     {item.datasetTitle}
                   </RowTitle>

@@ -20,6 +20,8 @@ import { saveResearcher, settings } from "./support/settings";
 const run = Date.now().toString(36);
 const title = `${MARK} የርዕስ ምደባ ${run}`;
 const researcher = { email: `researcher-${run}@example.com`, password: "e2e-password-1" };
+const model = `Averages with two layers ${run}`;
+const purpose = "Sorts short Amharic texts by topic, to compare it with the installed models.";
 const TRAINING = 180_000;
 
 test.describe.configure({ mode: "serial" });
@@ -99,10 +101,47 @@ test("[FR-001a] [FR-037] [FR-052] a researcher finds it, accepts the license and
   await expect(page.getByRole("button", { name: "Request access" })).toBeDisabled();
 });
 
-async function sendRequest(page: Page) {
+test("[OM-01] [OM-02] [OM-04] a researcher designs a model layer by layer", async ({ page }) => {
+  await signIn(page, researcher);
+  await page.goto("/models");
+  await page.getByRole("link", { name: "Design a model" }).first().click();
+  await page.getByRole("button", { name: /^Averages/ }).click();
+  const layers = page.getByRole("listitem", { name: /^Layer \d/ });
+  await expect(layers).toHaveCount(5);
+
+  await page.getByRole("button", { name: /^Remove layer 2, Pooling/ }).click();
+  await expect(page.getByText(/Add a pooling layer/)).toBeVisible();
+  await page.getByRole("button", { name: "Pooling", exact: true }).click();
+  await expect(page.getByText(/Add a pooling layer/)).toHaveCount(0);
+  await page.getByRole("button", { name: /^Move layer 5, Pooling up/ }).click();
+  await page.getByRole("button", { name: "Attention", exact: true }).click();
+  await expect(layers.nth(3)).toContainText("Heads");
+  await page.getByLabel("Heads").fill("9");
+  await expect(page.getByLabel("Heads")).toHaveAttribute("aria-invalid", "true");
+  await page.getByRole("button", { name: /^Remove layer 4, Attention/ }).click();
+
+  await page.getByLabel("Pieces that are read").fill("300");
+  await expect(page.getByRole("list", { name: /^Layers from the text/ })).toContainText("300 × 32");
+  await page.getByLabel("Name of the model").fill(model);
+  await page.getByLabel("What it is for").fill(purpose);
+  const [code] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download PyTorch code" }).click(),
+  ]);
+  expect(await readFile(await code.path(), "utf8")).toContain("class Model(nn.Module)");
+  await page.getByRole("button", { name: "Save model" }).click();
+  await expect(page.getByRole("heading", { name: model })).toBeVisible();
+  await expect(page.getByText(/^[0-9a-f]{64}$/)).toBeVisible();
+});
+
+async function sendRequest(page: Page, ownModel?: string) {
   await page.getByLabel("Intended use").fill(intendedUse);
   await page.getByLabel("Research category").selectOption("Undergraduate project");
   await page.getByRole("radio", { name: /Compute-to-Data/ }).check();
+  if (ownModel) {
+    await page.getByRole("radio", { name: /A model that I designed/ }).check();
+    await page.getByLabel("Your model").selectOption({ label: ownModel });
+  }
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByText("Accept the license to send the request.")).toBeVisible();
   await page.getByRole("checkbox", { name: /I accept the/ }).check();
@@ -116,7 +155,7 @@ async function openIncoming(page: Page) {
   await expect(page.getByRole("heading", { name: "Access request" })).toBeVisible();
 }
 
-test("[FR-060] [FR-061] [UI-8] the owner rejects with a reason, and later approves for fewer days", async ({
+test("[FR-060] [FR-061] [UI-8] [OM-08] [OM-09] the owner rejects with a reason, and later approves the access and the model", async ({
   page,
 }) => {
   await signIn(page, settings.owner(1));
@@ -134,14 +173,18 @@ test("[FR-060] [FR-061] [UI-8] the owner rejects with a reason, and later approv
   await expect(page.getByText("Please describe the evaluation in more detail.")).toBeVisible();
   await page.getByRole("link", { name: "Dataset", exact: true }).click();
   await page.getByRole("link", { name: "Request access" }).click();
-  await sendRequest(page);
+  await sendRequest(page, model);
 
   await signIn(page, settings.owner(1));
   await openIncoming(page);
   await page.getByLabel("Days of access").fill("6");
   await page.getByRole("button", { name: "Approve access" }).click();
   await expect(page.getByText("Enter a whole number from 7 to 30.")).toBeVisible();
+  await expect(page.getByText("Decide about the model as well.")).toBeVisible();
+  await expect(page.getByText(purpose)).toBeVisible();
+  await expect(page.getByText(/embedding|dense/i)).toHaveCount(0);
   await page.getByLabel("Days of access").fill("14");
+  await page.getByRole("radio", { name: "Yes, allow this model" }).check();
   await page.getByRole("button", { name: "Approve access" }).click();
   await expect(state(page, "Approved")).toBeVisible();
   await expect(page.getByText("14 days")).toBeVisible();
@@ -190,6 +233,55 @@ test("[FR-087] [FR-102] [FR-104] [NFR-PERF-002] a real Compute-to-Data job deliv
   expect(content.accuracy).toBeGreaterThan(0.5);
 });
 
+test("[OM-01] [OM-10] [OM-17] [OM-18] an own model trains on the owner's node, and its result goes on as a new model", async ({
+  page,
+}) => {
+  test.setTimeout(TRAINING);
+  await signIn(page, researcher);
+  await page.goto("/requests?state=Approved");
+  await page.getByRole("link", { name: title }).click();
+  await page.getByRole("main").getByRole("link", { name: "Create training job" }).click();
+  await page.getByRole("radio", { name: /Own model/ }).check();
+  await page.getByRole("button", { name: "Start training" }).click();
+  await expect(page.getByText(/Choose a model that the owner/)).toBeVisible();
+  await page.getByLabel("Your model").selectOption({ label: model });
+  await page.getByLabel("Epochs").fill("8");
+  await page.getByRole("button", { name: "Start training" }).click();
+  await expect(page.getByText("Epoch 8 of 8")).toBeVisible({ timeout: 120_000 });
+  await page.getByRole("link", { name: "Open results" }).click();
+
+  const [code] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("link", { name: "PyTorch code" }).click(),
+  ]);
+  expect(await readFile(await code.path(), "utf8")).toContain("class Model(nn.Module)");
+  const further = `${model}, second round`;
+  await page.getByRole("button", { name: "Train it further" }).click();
+  await page.getByLabel("Name of the new model").fill(further);
+  await page.getByLabel("What it is for").fill(purpose);
+  await page.getByRole("button", { name: "Save as new model" }).click();
+  await expect(page.getByRole("heading", { name: further })).toBeVisible();
+  await expect(page.getByText("business, health, politics, sports")).toBeVisible();
+
+  // It has learned something since, so the owner decides again.
+  await page.goto("/requests?state=Approved");
+  await page.getByRole("link", { name: title }).click();
+  await page.getByRole("button", { name: "Ask to use a model" }).click();
+  await page.getByLabel("Your model").selectOption({ label: further });
+  await page.getByRole("button", { name: "Send question" }).click();
+  await expect(state(page, "Pending")).toBeVisible();
+
+  await signIn(page, settings.owner(1));
+  await page.goto("/incoming");
+  await page.getByRole("link", { name: title }).first().click();
+  await expect(page.getByText(/The result of an earlier training job/)).toBeVisible();
+  await page.getByRole("button", { name: "Refuse" }).click();
+  await page.getByLabel("Reason").fill("One round of training is enough for this project.");
+  await page.getByRole("button", { name: "Refuse model" }).click();
+  await expect(page.getByRole("heading", { name: "Decided models" })).toBeVisible();
+  await expect(state(page, "Rejected")).toBeVisible();
+});
+
 /** An open monitor asks for the job's progress at least every five seconds. */
 async function expectRefresh(page: Page) {
   const asked: number[] = [];
@@ -201,7 +293,7 @@ async function expectRefresh(page: Page) {
   expect(Math.max(asked[1]! - asked[0]!, asked[2]! - asked[1]!)).toBeLessThanOrEqual(5_000);
 }
 
-test("[FR-071] [FR-073] the timeline shows every step and matches the blockchain", async ({
+test("[FR-071] [FR-073] [OM-21] the timeline shows every step and matches the blockchain", async ({
   page,
 }) => {
   await signIn(page, settings.owner(1));
@@ -212,6 +304,7 @@ test("[FR-071] [FR-073] the timeline shows every step and matches the blockchain
     /Registered|Dataset registered/,
     /Rejected/,
     /Approved/,
+    /Researcher's model: Approved/,
     /Started/,
     /Completed/,
   ]) {

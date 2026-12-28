@@ -1,13 +1,16 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button";
 import { Panel } from "@/components/ui/page";
 import { QueryView } from "@/components/ui/query-view";
 import { State } from "@/components/ui/state";
 import { RowTitle } from "@/components/ui/table";
+import { ModelMark } from "@/components/ui/tiles";
 import { useJobs, useUsableRequests } from "@/features/jobs/queries";
+import { useModels } from "@/features/models/queries";
 import { api, unwrap } from "@/lib/api/client";
 import { formatDate, formatNumber, plural } from "@/lib/format";
 
@@ -23,6 +26,48 @@ function headline({ jobs, requests }: Board): string {
   const pending = requests.Pending ?? 0;
   if (pending) return `${plural(pending, "request")} with the owners`;
   return "Find data for your next model";
+}
+
+function OwnModels() {
+  const models = useModels();
+  return (
+    <Panel
+      title="My models"
+      tone="pale"
+      actions={<PanelLink href="/models">All models</PanelLink>}
+      className="xl:col-span-4"
+    >
+      <QueryView query={models}>
+        {(data) => (
+          <Shortlist
+            rows={data.slice(0, 3)}
+            rowKey={(item) => item.id}
+            empty={
+              <>
+                The installed models are not enough?{" "}
+                <Link href="/models/new" className="text-blue underline underline-offset-4">
+                  Design your own
+                </Link>
+                .
+              </>
+            }
+          >
+            {(item) => (
+              <div className="flex items-center gap-4">
+                <ModelMark fingerprint={item.fingerprint} className="size-11" />
+                <RowTitle
+                  href={`/models/${item.id}`}
+                  note={`${formatNumber(item.learnedNumbers)} learned numbers`}
+                >
+                  {item.name}
+                </RowTitle>
+              </div>
+            )}
+          </Shortlist>
+        )}
+      </QueryView>
+    </Panel>
+  );
 }
 
 export function ResearcherDashboard({ board }: { board: Board }) {
@@ -139,7 +184,8 @@ export function ResearcherDashboard({ board }: { board: Board }) {
             )}
           </QueryView>
         </Panel>
-        <LatestNews className="xl:col-span-12" />
+        <OwnModels />
+        <LatestNews className="xl:col-span-8" />
       </div>
     </>
   );

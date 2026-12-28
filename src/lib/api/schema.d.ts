@@ -600,6 +600,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/requests/mine/{request_id}/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ask to train another own model
+         * @description Permitted for: Researcher.
+         */
+        post: operations["ask_for_model_api_requests_mine__request_id__models_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/requests/mine/{request_id}/models/{model_id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Withdraw the question about a model
+         * @description Permitted for: Researcher.
+         */
+        post: operations["withdraw_model_api_requests_mine__request_id__models__model_id__withdraw_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/requests/incoming": {
         parameters: {
             query?: never;
@@ -660,6 +700,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/requests/incoming/{request_id}/models/{model_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Allow or refuse an own model
+         * @description Permitted for: Dataset Owner.
+         */
+        post: operations["decide_model_api_requests_incoming__request_id__models__model_id__decision_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/requests/incoming/{request_id}/revoke": {
         parameters: {
             query?: never;
@@ -674,6 +734,190 @@ export interface paths {
          * @description Permitted for: Dataset Owner.
          */
         post: operations["revoke_api_requests_incoming__request_id__revoke_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the caller's own models
+         * @description Permitted for: Researcher.
+         */
+        get: operations["mine_api_models_get"];
+        put?: never;
+        /**
+         * Save a design as a new model
+         * @description Permitted for: Researcher.
+         */
+        post: operations["create_api_models_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the layers and settings of a design
+         * @description Permitted for: Researcher.
+         */
+        get: operations["options_api_models_options_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check a design without saving it
+         * @description Permitted for: Researcher.
+         */
+        post: operations["check_api_models_check_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Write a design as PyTorch code
+         * @description Permitted for: Researcher.
+         */
+        post: operations["code_of_design_api_models_code_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/from-result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Make a new model from a trained result
+         * @description Permitted for: Researcher.
+         */
+        post: operations["create_from_result_api_models_from_result_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/{model_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Show one of the caller's own models
+         * @description Permitted for: Researcher.
+         */
+        get: operations["model_api_models__model_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/{model_id}/design": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download the design (JSON)
+         * @description Permitted for: Researcher.
+         */
+        get: operations["design_api_models__model_id__design_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/{model_id}/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download the PyTorch code
+         * @description Permitted for: Researcher.
+         */
+        get: operations["code_api_models__model_id__code_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/models/{model_id}/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Erase the design and weights of a model
+         * @description Permitted for: Researcher.
+         */
+        post: operations["delete_api_models__model_id__delete_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -816,6 +1060,26 @@ export interface paths {
          * @description Permitted for: Researcher.
          */
         get: operations["model_api_jobs__job_id__results_model_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/jobs/{job_id}/results/code": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download PyTorch code for the model file
+         * @description Permitted for: Researcher.
+         */
+        get: operations["code_api_jobs__job_id__results_code_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1460,7 +1724,23 @@ export interface components {
          * Action
          * @enum {string}
          */
-        Action: "sign-in" | "sign-out" | "password-change" | "operation-refused" | "identity-lookup" | "duplicate-blocked" | "job-refused" | "transaction-failed" | "transaction-retry" | "verification-mismatch" | "chain-check" | "model-download" | "metrics-download" | "account-create" | "account-suspend" | "account-reactivate" | "node-register" | "node-deactivate" | "license-template-create" | "license-template-retire" | "subject-area-change" | "setting-change" | "evaluation-start" | "data-export";
+        Action: "sign-in" | "sign-out" | "password-change" | "operation-refused" | "identity-lookup" | "duplicate-blocked" | "job-refused" | "transaction-failed" | "transaction-retry" | "verification-mismatch" | "chain-check" | "own-model-create" | "own-model-delete" | "model-download" | "metrics-download" | "account-create" | "account-suspend" | "account-reactivate" | "node-register" | "node-deactivate" | "license-template-create" | "license-template-retire" | "subject-area-change" | "setting-change" | "evaluation-start" | "data-export";
+        /**
+         * ActivationLayer
+         * @description Bends the values, so that the next layer can learn more than straight lines.
+         */
+        ActivationLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "activation";
+            /**
+             * Function
+             * @enum {string}
+             */
+            function: "relu" | "gelu" | "tanh";
+        };
         /** AdministratorCreation */
         AdministratorCreation: {
             /** Fullname */
@@ -1474,6 +1754,24 @@ export interface components {
             password: string;
             /** Institution */
             institution?: string | null;
+        };
+        /**
+         * AttentionLayer
+         * @description Lets every piece of the text look at all others: one transformer encoder block.
+         */
+        AttentionLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "attention";
+            /** Heads */
+            heads: number;
+            /**
+             * Units
+             * @description Width of the small network inside the block
+             */
+            units: number;
         };
         /** AuditEntryView */
         AuditEntryView: {
@@ -1653,7 +1951,7 @@ export interface components {
          * ChainEvent
          * @enum {string}
          */
-        ChainEvent: "registerDataset" | "recordVersion" | "setDatasetStatus" | "recordDecision" | "recordJobEvent";
+        ChainEvent: "registerDataset" | "recordVersion" | "setDatasetStatus" | "recordDecision" | "recordJobEvent" | "recordModelDecision";
         /**
          * ChainState
          * @enum {string}
@@ -1675,6 +1973,13 @@ export interface components {
             /** Failurereason */
             failureReason?: string | null;
         };
+        /** Choice */
+        Choice: {
+            /** Value */
+            value: string;
+            /** Label */
+            label: string;
+        };
         /** ComponentStatus */
         ComponentStatus: {
             /** Name */
@@ -1687,6 +1992,21 @@ export interface components {
             details: {
                 [key: string]: string;
             };
+        };
+        /**
+         * ConvolutionLayer
+         * @description Looks for patterns of a few neighbouring pieces, with one group of filters per width.
+         */
+        ConvolutionLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "convolution";
+            /** Filters */
+            filters: number;
+            /** Widths */
+            widths: number[];
         };
         /**
          * Dashboard
@@ -1791,6 +2111,7 @@ export interface components {
             startedAt: string | null;
             /** Endedat */
             endedAt: string | null;
+            ownModel: components["schemas"]["ModelReference"] | null;
         };
         /** DatasetLicenseView */
         DatasetLicenseView: {
@@ -1867,12 +2188,95 @@ export interface components {
             approvedDays?: number | null;
             /** Reason */
             reason?: string | null;
+            /** Allowmodel */
+            allowModel?: boolean | null;
+            /** Modelreason */
+            modelReason?: string | null;
         };
         /**
          * DecisionKind
          * @enum {string}
          */
         DecisionKind: "Approve" | "Reject";
+        /**
+         * DenseLayer
+         * @description Connects every value with every unit.
+         */
+        DenseLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "dense";
+            /** Units */
+            units: number;
+        };
+        /** DesignBody */
+        DesignBody: {
+            design: components["schemas"]["ModelDesign"];
+        };
+        /**
+         * DesignCheck
+         * @description Whether a design can be trained, and how large it is (OM-04).
+         */
+        DesignCheck: {
+            /** Layers */
+            layers: components["schemas"]["LayerView"][];
+            /** Learnednumbers */
+            learnedNumbers: number;
+            /** Maxlearnednumbers */
+            maxLearnedNumbers: number;
+            /** Intermediatevalues */
+            intermediateValues: number;
+            /** Maxintermediatevalues */
+            maxIntermediateValues: number;
+            /** Problems */
+            problems: components["schemas"]["ErrorDetail"][];
+        };
+        /**
+         * DesignOptions
+         * @description Everything that a researcher can choose while designing a model.
+         */
+        DesignOptions: {
+            /** Textsettings */
+            textSettings: components["schemas"]["SettingOption"][];
+            /** Layers */
+            layers: components["schemas"]["LayerOption"][];
+            /** Startingdesigns */
+            startingDesigns: components["schemas"]["StartingDesign"][];
+            /** Maxlayers */
+            maxLayers: number;
+            /** Maxlength */
+            maxLength: {
+                [key: string]: number;
+            };
+        };
+        /**
+         * DropoutLayer
+         * @description Hides some values at random during training, against learning by heart.
+         */
+        DropoutLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "dropout";
+            /** Share */
+            share: number;
+        };
+        /**
+         * EmbeddingLayer
+         * @description Gives every number of the text a row of learned values.
+         */
+        EmbeddingLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "embedding";
+            /** Size */
+            size: number;
+        };
         /** ErrorBody */
         ErrorBody: {
             /**
@@ -2001,6 +2405,11 @@ export interface components {
             requestIds: string[];
             /** Templateid */
             templateId: string;
+            /**
+             * Modelid
+             * @description An own model that every owner allowed, for its template only
+             */
+            modelId?: string | null;
             /** Hyperparameters */
             hyperparameters: {
                 [key: string]: number;
@@ -2034,6 +2443,7 @@ export interface components {
             endedAt: string | null;
             /** Failurereason */
             failureReason: string | null;
+            ownModel: components["schemas"]["ModelReference"] | null;
         };
         /**
          * JobView
@@ -2061,6 +2471,7 @@ export interface components {
             endedAt: string | null;
             /** Failurereason */
             failureReason: string | null;
+            ownModel: components["schemas"]["ModelReference"] | null;
             /** Templatename */
             templateName: string;
             /** Templateversion */
@@ -2085,6 +2496,35 @@ export interface components {
          * @enum {string}
          */
         Language: "Amharic" | "Afaan Oromo" | "Tigrinya" | "Somali" | "English" | "Other";
+        /** LayerOption */
+        LayerOption: {
+            /** Type */
+            type: string;
+            /** Title */
+            title: string;
+            /** Explanation */
+            explanation: string;
+            /** Needspositions */
+            needsPositions: boolean;
+            /** Settings */
+            settings: components["schemas"]["SettingOption"][];
+        };
+        /**
+         * LayerView
+         * @description What one layer does to a text.
+         */
+        LayerView: {
+            /** Index */
+            index: number;
+            /** Name */
+            name: string;
+            /** Positions */
+            positions: number | null;
+            /** Size */
+            size: number;
+            /** Learnednumbers */
+            learnedNumbers: number;
+        };
         /** LicenseTemplateCreation */
         LicenseTemplateCreation: {
             /** Name */
@@ -2212,6 +2652,107 @@ export interface components {
             /** Bytesreceived */
             bytesReceived: number | null;
         };
+        /** ModelCreation */
+        ModelCreation: {
+            /** Name */
+            name: string;
+            /**
+             * Purpose
+             * @description What the model is for. The owner of a dataset reads this.
+             */
+            purpose: string;
+            design: components["schemas"]["ModelDesign"];
+            /**
+             * Startingweights
+             * @description Optional NumPy .npz file in Base64, with the arrays that the design needs
+             */
+            startingWeights?: string | null;
+        };
+        /** ModelDecision */
+        ModelDecision: {
+            decision: components["schemas"]["DecisionKind"];
+            /** Reason */
+            reason?: string | null;
+        };
+        /**
+         * ModelDesign
+         * @description The output layer is not listed: it follows from the labels of the dataset.
+         */
+        ModelDesign: {
+            text: components["schemas"]["TextSettings"];
+            /** Layers */
+            layers: (components["schemas"]["EmbeddingLayer"] | components["schemas"]["PositionLayer"] | components["schemas"]["ConvolutionLayer"] | components["schemas"]["RecurrentLayer"] | components["schemas"]["AttentionLayer"] | components["schemas"]["NormalizationLayer"] | components["schemas"]["ActivationLayer"] | components["schemas"]["DropoutLayer"] | components["schemas"]["PoolingLayer"] | components["schemas"]["DenseLayer"])[];
+        };
+        /**
+         * ModelFacts
+         * @description What the owner of a dataset is told about a model (OM-08). It never shows the design.
+         */
+        ModelFacts: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Purpose */
+            purpose: string;
+            /** Fingerprint */
+            fingerprint: string;
+            /** Layercount */
+            layerCount: number;
+            /** Learnednumbers */
+            learnedNumbers: number;
+            startsFrom: components["schemas"]["StartingPoint"];
+            /** Createdat */
+            createdAt: string;
+        };
+        /** ModelFromResult */
+        ModelFromResult: {
+            /** Name */
+            name: string;
+            /**
+             * Purpose
+             * @description What the model is for. The owner of a dataset reads this.
+             */
+            purpose: string;
+            /**
+             * Jobid
+             * Format: uuid
+             */
+            jobId: string;
+        };
+        /** ModelQuestion */
+        ModelQuestion: {
+            /**
+             * Modelid
+             * Format: uuid
+             */
+            modelId: string;
+        };
+        /**
+         * ModelReference
+         * @description An own model in the history of a job. The researcher may have deleted it since.
+         */
+        ModelReference: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Fingerprint */
+            fingerprint: string;
+            /** Isdeleted */
+            isDeleted: boolean;
+        };
+        /**
+         * ModelRequestState
+         * @description An owner's answer to a researcher's own model.
+         * @enum {string}
+         */
+        ModelRequestState: "Pending" | "Approved" | "Rejected" | "Closed";
         /** ModelScore */
         ModelScore: {
             /** Accuracy */
@@ -2222,6 +2763,60 @@ export interface components {
             trainingSeconds: number;
             /** Communicationbytes */
             communicationBytes: number;
+        };
+        /**
+         * ModelUse
+         * @description An access request in which the researcher asked for this model.
+         */
+        ModelUse: {
+            /**
+             * Requestid
+             * Format: uuid
+             */
+            requestId: string;
+            /** Datasettitle */
+            datasetTitle: string;
+            requestState: components["schemas"]["RequestState"];
+            state: components["schemas"]["ModelRequestState"];
+            /** Reason */
+            reason: string | null;
+            /** Askedat */
+            askedAt: string;
+            /** Decidedat */
+            decidedAt: string | null;
+            chain: components["schemas"]["ChainView"] | null;
+        };
+        /**
+         * ModelView
+         * @description The whole model, for its researcher only.
+         */
+        ModelView: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Purpose */
+            purpose: string;
+            /** Fingerprint */
+            fingerprint: string;
+            /** Layercount */
+            layerCount: number;
+            /** Learnednumbers */
+            learnedNumbers: number;
+            startsFrom: components["schemas"]["StartingPoint"];
+            /** Createdat */
+            createdAt: string;
+            design: components["schemas"]["ModelDesign"];
+            check: components["schemas"]["DesignCheck"];
+            /** Labelnames */
+            labelNames: string[] | null;
+            /** Uses */
+            uses: components["schemas"]["ModelUse"][];
+            /** Keptbecause */
+            keptBecause: string | null;
         };
         /** NodeRegistration */
         NodeRegistration: {
@@ -2267,6 +2862,17 @@ export interface components {
             agentVersion: string | null;
             /** Freediskbytes */
             freeDiskBytes: number | null;
+        };
+        /**
+         * NormalizationLayer
+         * @description Keeps the values in a steady range, which makes deep designs easier to train.
+         */
+        NormalizationLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "normalization";
         };
         /** NotificationPage */
         NotificationPage: {
@@ -2459,6 +3065,8 @@ export interface components {
             /** Decisionreason */
             decisionReason: string | null;
             chain: components["schemas"]["ChainView"] | null;
+            /** Models */
+            models: components["schemas"]["RequestModelView"][];
             /** Researcherpseudonym */
             researcherPseudonym: string;
             /** Acceptedlicense */
@@ -2648,6 +3256,33 @@ export interface components {
             maxRuntimeMinutes: number;
         };
         /**
+         * PoolingLayer
+         * @description Combines all positions of the text into one row.
+         */
+        PoolingLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "pooling";
+            /**
+             * Method
+             * @enum {string}
+             */
+            method: "average" | "maximum";
+        };
+        /**
+         * PositionLayer
+         * @description Adds learned values that tell the model where in the text a piece stands.
+         */
+        PositionLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "position";
+        };
+        /**
          * ProfileView
          * @description The caller's own account.
          */
@@ -2707,6 +3342,26 @@ export interface components {
             /** Confirmedat */
             confirmedAt: string | null;
         };
+        /**
+         * RecurrentLayer
+         * @description Reads the text in order and remembers what came before.
+         */
+        RecurrentLayer: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "recurrent";
+            /**
+             * Cell
+             * @enum {string}
+             */
+            cell: "gru" | "lstm";
+            /** Units */
+            units: number;
+            /** Bothdirections */
+            bothDirections: boolean;
+        };
         /** References */
         References: {
             /** Fingerprint */
@@ -2742,6 +3397,21 @@ export interface components {
             role: "Dataset Owner" | "Researcher";
         };
         /**
+         * RequestModelView
+         * @description A model that a researcher asked to train under one access request.
+         */
+        RequestModelView: {
+            model: components["schemas"]["ModelFacts"];
+            state: components["schemas"]["ModelRequestState"];
+            /** Reason */
+            reason: string | null;
+            /** Askedat */
+            askedAt: string;
+            /** Decidedat */
+            decidedAt: string | null;
+            chain: components["schemas"]["ChainView"] | null;
+        };
+        /**
          * RequestState
          * @enum {string}
          */
@@ -2769,6 +3439,11 @@ export interface components {
              * @description Reference of the exact license that was shown
              */
             licenseReference: string;
+            /**
+             * Modelid
+             * @description An own model to train. Installed templates need no permission.
+             */
+            modelId?: string | null;
         };
         /**
          * ResearchCategory
@@ -2809,6 +3484,8 @@ export interface components {
             /** Decisionreason */
             decisionReason: string | null;
             chain: components["schemas"]["ChainView"] | null;
+            /** Models */
+            models: components["schemas"]["RequestModelView"][];
             /** Ownerpseudonym */
             ownerPseudonym: string;
             license: components["schemas"]["LicenseView"];
@@ -2857,6 +3534,7 @@ export interface components {
             metrics: components["schemas"]["MetricView"][];
             /** Licenses */
             licenses: components["schemas"]["DatasetLicenseView"][];
+            ownModel: components["schemas"]["ModelReference"] | null;
         };
         /** Revocation */
         Revocation: {
@@ -2878,6 +3556,30 @@ export interface components {
             /** Csrftoken */
             csrfToken: string;
         };
+        /** SettingOption */
+        SettingOption: {
+            /** Name */
+            name: string;
+            /** Title */
+            title: string;
+            /** Explanation */
+            explanation: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "whole" | "decimal" | "choice" | "switch" | "list";
+            /** Minimum */
+            minimum: number | null;
+            /** Maximum */
+            maximum: number | null;
+            /** Maxitems */
+            maxItems: number | null;
+            /** Choices */
+            choices: components["schemas"]["Choice"][];
+            /** Default */
+            default: unknown;
+        };
         /** SignIn */
         SignIn: {
             /** Email */
@@ -2893,6 +3595,20 @@ export interface components {
          * @enum {string}
          */
         Sort: "newest" | "title" | "examples";
+        /** StartingDesign */
+        StartingDesign: {
+            /** Title */
+            title: string;
+            /** Explanation */
+            explanation: string;
+            design: components["schemas"]["ModelDesign"];
+        };
+        /**
+         * StartingPoint
+         * @description Where the first values of an own model come from.
+         * @enum {string}
+         */
+        StartingPoint: "Random values" | "Weights of the researcher" | "An earlier result";
         /** SubjectAreaChange */
         SubjectAreaChange: {
             /** Name */
@@ -2953,6 +3669,29 @@ export interface components {
                     [key: string]: number;
                 };
             };
+            /** Needsmodel */
+            needsModel: boolean;
+        };
+        /**
+         * TextSettings
+         * @description How a text becomes a row of whole numbers.
+         */
+        TextSettings: {
+            /**
+             * Method
+             * @enum {string}
+             */
+            method: "characters" | "words" | "letter-groups";
+            /**
+             * Entries
+             * @description Different numbers that a piece can get
+             */
+            entries: number;
+            /**
+             * Length
+             * @description Pieces that are read from each text
+             */
+            length: number;
         };
         /** Timeline */
         Timeline: {
@@ -2998,6 +3737,8 @@ export interface components {
             jobId?: string | null;
             /** Resulthash */
             resultHash?: string | null;
+            /** Modelreference */
+            modelReference?: string | null;
         };
         /**
          * TrainingMode
@@ -5773,12 +6514,189 @@ export interface operations {
             };
         };
     };
+    ask_for_model_api_requests_mine__request_id__models_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelQuestion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResearcherRequestView"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    withdraw_model_api_requests_mine__request_id__models__model_id__withdraw_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResearcherRequestView"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     incoming_api_requests_incoming_get: {
         parameters: {
             query?: {
                 /** @description Page number, 20 items per page */
                 page?: number;
                 state?: components["schemas"]["RequestState"] | null;
+                /** @description Only requests with a model that the caller has not decided on */
+                open_model_question?: boolean;
             };
             header?: never;
             path?: never;
@@ -6034,6 +6952,96 @@ export interface operations {
             };
         };
     };
+    decide_model_api_requests_incoming__request_id__models__model_id__decision_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                request_id: string;
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelDecision"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnerRequestView"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     revoke_api_requests_incoming__request_id__revoke_post: {
         parameters: {
             query?: never;
@@ -6056,6 +7064,854 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OwnerRequestView"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    mine_api_models_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelFacts"][];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    create_api_models_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelCreation"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelFacts"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    options_api_models_options_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DesignOptions"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    check_api_models_check_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DesignBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DesignCheck"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    code_of_design_api_models_code_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DesignBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    create_from_result_api_models_from_result_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ModelFromResult"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelFacts"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    model_api_models__model_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelView"];
+                };
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    design_api_models__model_id__design_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    code_api_models__model_id__code_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    delete_api_models__model_id__delete_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Message"];
                 };
             };
             /** @description The request could not be read */
@@ -6723,6 +8579,89 @@ export interface operations {
         };
     };
     model_api_jobs__job_id__results_model_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The request could not be read */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not signed in, or the session has ended */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not permitted for this role or caller */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Not possible in the current state */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field is missing or out of range */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unexpected error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    code_api_jobs__job_id__results_code_get: {
         parameters: {
             query?: never;
             header?: never;

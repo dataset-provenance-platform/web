@@ -8,6 +8,7 @@ import { Confirm } from "@/components/ui/dialog";
 import { Facts, Notice, PageHead, Panel, Section } from "@/components/ui/page";
 import { QueryView } from "@/components/ui/query-view";
 import { State } from "@/components/ui/state";
+import { ModelName } from "@/features/models/model-name";
 import { api, unwrap } from "@/lib/api/client";
 import type { Job } from "@/lib/api/types";
 import { formatDateTime, formatDuration, plural } from "@/lib/format";
@@ -69,7 +70,14 @@ export function JobMonitor({ id }: { id: string }) {
             <Panel title="Settings">
               <Facts
                 items={[
-                  ["Model", `${data.templateName}, version ${data.templateVersion}`],
+                  [
+                    "Model",
+                    data.ownModel ? (
+                      <ModelName key="m" model={data.ownModel} />
+                    ) : (
+                      `${data.templateName}, version ${data.templateVersion}`
+                    ),
+                  ],
                   ...Object.entries(data.hyperparameters).map(([name, value]): [string, string] => [
                     parameterLabel(name),
                     String(value),

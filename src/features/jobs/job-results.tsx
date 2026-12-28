@@ -1,12 +1,15 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 
 import { DownloadLink } from "@/components/ui/button";
 import { Hash } from "@/components/ui/hash";
 import { Facts, PageHead, Panel, Section } from "@/components/ui/page";
 import { QueryView } from "@/components/ui/query-view";
 import { LicenseDetails } from "@/features/catalog/license";
+import { ModelName } from "@/features/models/model-name";
+import { TrainFurther } from "@/features/models/train-further";
 import { api, unwrap } from "@/lib/api/client";
 import {
   formatBytes,
@@ -62,7 +65,11 @@ export function JobResults({ id }: { id: string }) {
               <DownloadLink href={`/api/jobs/${id}/results/model`} look="primary">
                 Download model
               </DownloadLink>
+              <DownloadLink href={`/api/jobs/${id}/results/code`}>PyTorch code</DownloadLink>
               <DownloadLink href={`/api/jobs/${id}/results/metrics`}>Download metrics</DownloadLink>
+              {results.data.ownModel && (
+                <TrainFurther jobId={id} name={results.data.ownModel.name} />
+              )}
             </>
           )
         }
@@ -77,6 +84,14 @@ export function JobResults({ id }: { id: string }) {
               <Panel title="Details">
                 <Facts
                   items={[
+                    ...(data.ownModel
+                      ? [
+                          ["Model", <ModelName key="m" model={data.ownModel} />] as [
+                            string,
+                            ReactNode,
+                          ],
+                        ]
+                      : []),
                     ["Mode", data.mode],
                     ["Loss", formatDecimal(data.loss)],
                     ["Training time", formatDuration(data.trainingSeconds)],
@@ -102,6 +117,11 @@ export function JobResults({ id }: { id: string }) {
                     ["Result hash", <Hash key="h" value={data.resultHash} label="result hash" />],
                   ]}
                 />
+                <p className="mt-6 text-sm text-muted">
+                  The file holds the trained numbers. The PyTorch code loads it and gives the same
+                  answers:{" "}
+                  <code>python model.py {`model-${id.slice(0, 8)}….npz`} &quot;ጽሑፍ&quot;</code>
+                </p>
                 <div className="mt-8">
                   <FileCheck expected={data.resultHash} />
                 </div>

@@ -68,6 +68,33 @@ export function DatasetMark({ id, className }: { id: string; className?: string 
   );
 }
 
+const PLATES = 5;
+
+/** The picture of a researcher's own model: layers whose colors follow from its fingerprint. */
+export function ModelMark({ fingerprint, className }: { fingerprint: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden className={cn("size-14 shrink-0", className)}>
+      {Array.from({ length: PLATES }, (_, index) => {
+        const value = parseInt(fingerprint[index] ?? "0", 16);
+        const isRecord = value < 6;
+        const y = 76 - index * 13;
+        return (
+          <path
+            key={index}
+            d={`M50 ${y - 20}L94 ${y}L50 ${y + 20}L6 ${y}Z`}
+            strokeWidth={1}
+            strokeLinejoin="round"
+            className={cn(
+              isRecord ? "fill-blue stroke-white" : "stroke-field",
+              !isRecord && (value < 11 ? "fill-pale" : "fill-white"),
+            )}
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
 const COLUMNS = 16;
 const ROWS = 9;
 // Any fixed row of digits: this picture stands for no dataset.

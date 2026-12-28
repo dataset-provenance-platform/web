@@ -11,6 +11,7 @@ import { QueryView } from "@/components/ui/query-view";
 import { DatasetMark } from "@/components/ui/tiles";
 import { useCatalogDataset } from "@/features/catalog/dataset-page";
 import { LicenseDetails } from "@/features/catalog/license";
+import { ModelChoice } from "@/features/models/model-choice";
 import { api, unwrap } from "@/lib/api/client";
 import type { CatalogDataset } from "@/lib/api/types";
 import { sharedText, wholeNumber } from "@/lib/rules";
@@ -35,13 +36,24 @@ const CATEGORIES = [
   "Other academic research",
 ] as const;
 
-const request = z.object({
-  intendedUse: sharedText(100, 2_000),
-  category: z.enum(CATEGORIES, "Choose a category."),
-  trainingMode: z.enum(["Compute-to-Data", "Federated Learning"], "Choose a training mode."),
-  requestedDays: wholeNumber(7, 90),
-  acceptLicense: z.boolean().refine(Boolean, "Accept the license to send the request."),
-});
+const request = z
+  .object({
+    intendedUse: sharedText(100, 2_000),
+    category: z.enum(CATEGORIES, "Choose a category."),
+    trainingMode: z.enum(["Compute-to-Data", "Federated Learning"], "Choose a training mode."),
+    model: z.enum(["installed", "own"]),
+    modelId: z.string().optional(),
+    requestedDays: wholeNumber(7, 90),
+    acceptLicense: z.boolean().refine(Boolean, "Accept the license to send the request."),
+  })
+  .refine(({ model, modelId }) => model === "installed" || modelId, {
+    path: ["modelId"],
+    error: "Choose one of your models.",
+  })
+  .transform(({ model, modelId, ...values }) => ({
+    ...values,
+    modelId: model === "own" ? modelId : null,
+  }));
 
 /** Asks for access to a dataset after accepting its license (FR-052 to FR-055). */
 export function RequestAccess({ datasetId }: { datasetId: string }) {
@@ -79,7 +91,13 @@ function RequestForm({ dataset }: { dataset: CatalogDataset }) {
     <div className="grid items-start gap-x-12 gap-y-10 xl:grid-cols-[minmax(0,1fr)_23rem]">
       <Form
         schema={request}
-        defaults={{ intendedUse: "", requestedDays: 30, acceptLicense: false }}
+        defaults={{
+          intendedUse: "",
+          model: "installed",
+          modelId: "",
+          requestedDays: 30,
+          acceptLicense: false,
+        }}
         submitLabel="Send request"
         actions={<ButtonLink href={`/catalog/${dataset.id}`}>Cancel</ButtonLink>}
         onSubmit={async (values) => {
@@ -109,6 +127,7 @@ function RequestForm({ dataset }: { dataset: CatalogDataset }) {
           options={CATEGORIES.map((value) => ({ value, label: value }))}
         />
         <Choices name="trainingMode" label="Training mode" options={[...TRAINING_MODES]} />
+        <ModelChoice />
         <TextField
           name="requestedDays"
           label="Days of access"

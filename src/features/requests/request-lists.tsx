@@ -4,7 +4,7 @@ import type { UseQueryResult } from "@tanstack/react-query";
 
 import { ButtonLink } from "@/components/ui/button";
 import { StateTabs } from "@/components/ui/filter";
-import { PageHead } from "@/components/ui/page";
+import { PageHead, Panel } from "@/components/ui/page";
 import { QueryView } from "@/components/ui/query-view";
 import { State } from "@/components/ui/state";
 import { Pagination, RowTitle, Table } from "@/components/ui/table";
@@ -12,7 +12,7 @@ import type { OwnerRequest, RequestState, ResearcherRequest } from "@/lib/api/ty
 import { formatDate } from "@/lib/format";
 import { useUrlState } from "@/lib/use-url-state";
 
-import { REQUEST_STATES, useIncomingRequests, useOwnRequests } from "./queries";
+import { REQUEST_STATES, useIncomingRequests, useModelQuestions, useOwnRequests } from "./queries";
 
 function useListQuery() {
   const url = useUrlState();
@@ -28,6 +28,7 @@ export function IncomingRequests() {
         title="Incoming requests"
         lead="Researchers are shown by pseudonym. You decide, and each decision is recorded on the blockchain."
       />
+      <ModelQuestions />
       <RequestList
         requests={useIncomingRequests(query)}
         url={url}
@@ -36,6 +37,29 @@ export function IncomingRequests() {
         empty="No requests here."
       />
     </>
+  );
+}
+
+/** These requests are already approved, so the state filter would hide what waits here. */
+function ModelQuestions() {
+  const questions = useModelQuestions();
+  if (!questions.data?.total) return null;
+  return (
+    <Panel title="Questions about models" tone="pale" className="mb-8">
+      <ul className="-my-4">
+        {questions.data.items.map((item) => (
+          <li key={item.id} className="border-b border-field/40 py-4 last:border-b-0">
+            <RowTitle
+              href={`/incoming/${item.id}`}
+              datasetId={item.datasetId}
+              note={`${item.researcherPseudonym} has access and asks to train a model of their own`}
+            >
+              {item.datasetTitle}
+            </RowTitle>
+          </li>
+        ))}
+      </ul>
+    </Panel>
   );
 }
 
@@ -97,7 +121,11 @@ function RequestList<Row extends OwnerRequest | ResearcherRequest>({
                     <RowTitle
                       href={`${page}/${row.id}`}
                       datasetId={row.datasetId}
-                      note={row.category}
+                      note={
+                        row.models.some((item) => item.state === "Pending")
+                          ? `${row.category}, own model to decide`
+                          : row.category
+                      }
                     >
                       {row.datasetTitle}
                     </RowTitle>

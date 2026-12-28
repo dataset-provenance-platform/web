@@ -28,8 +28,16 @@ const pages: RolePages[] = [
   {
     role: "researcher",
     user: savedResearcher,
-    paths: [...shared, "/requests", "/jobs", "/jobs/new", "/jobs?state=Completed"],
-    open: [/^\/catalog\/[0-9a-f-]{36}$/, /^\/requests\/[0-9a-f-]{36}$/, /^\/jobs\/[0-9a-f-]{36}$/],
+    paths: [
+      ...shared,
+      ...["/requests", "/jobs", "/jobs/new", "/jobs?state=Completed", "/models", "/models/new"],
+    ],
+    open: [
+      /^\/catalog\/[0-9a-f-]{36}$/,
+      /^\/requests\/[0-9a-f-]{36}$/,
+      /^\/jobs\/[0-9a-f-]{36}$/,
+      /^\/models\/[0-9a-f-]{36}$/,
+    ],
   },
   {
     role: "Administrator",
