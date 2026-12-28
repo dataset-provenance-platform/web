@@ -106,6 +106,11 @@ export function Provenance({ datasetId }: { datasetId: string }) {
                       {item.researcherPseudonym && (
                         <Detail title="Researcher">{item.researcherPseudonym}</Detail>
                       )}
+                      {item.modelReference && (
+                        <Detail title="Model">
+                          <Hash value={item.modelReference} label="model fingerprint" />
+                        </Detail>
+                      )}
                       {item.transactionHash && (
                         <Detail title="Transaction">
                           <Hash value={item.transactionHash} label="transaction hash" />

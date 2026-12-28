@@ -51,6 +51,7 @@ export function DatasetJobs({ datasetId }: { datasetId?: string }) {
                     },
                   ]),
               { title: "Researcher", cell: (row) => row.researcherPseudonym },
+              { title: "Model", cell: (row) => row.ownModel?.name ?? "Installed" },
               { title: "Mode", wide: true, cell: (row) => row.mode },
               { title: "State", cell: (row) => <State>{row.state}</State> },
               { title: "Started", cell: (row) => formatDateTime(row.startedAt) },

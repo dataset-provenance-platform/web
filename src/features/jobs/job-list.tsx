@@ -45,7 +45,10 @@ export function JobList() {
                 {
                   title: "Datasets",
                   cell: (row) => (
-                    <RowTitle href={`/jobs/${row.id}`} note={row.mode}>
+                    <RowTitle
+                      href={`/jobs/${row.id}`}
+                      note={row.ownModel ? `${row.mode}, ${row.ownModel.name}` : row.mode}
+                    >
                       {row.datasetTitles.join(", ")}
                     </RowTitle>
                   ),

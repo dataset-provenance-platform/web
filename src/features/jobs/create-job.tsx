@@ -1,13 +1,14 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 
 import { ButtonLink } from "@/components/ui/button";
-import { Choices, Form, FormPart, TextField } from "@/components/ui/form";
-import { Empty, PageHead } from "@/components/ui/page";
+import { Choices, Form, FormPart, SelectField, TextField } from "@/components/ui/form";
+import { Empty, Notice, PageHead } from "@/components/ui/page";
 import { QueryView } from "@/components/ui/query-view";
 import { DatasetMark } from "@/components/ui/tiles";
 import { TRAINING_MODES } from "@/features/requests/request-form";
@@ -16,7 +17,7 @@ import type { ResearcherRequest, Template, TrainingMode } from "@/lib/api/types"
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 
-import { jobSchema, parameterLabels, parametersOf } from "./parameters";
+import { jobSchema, parameterLabels, parametersOf, usableModels } from "./parameters";
 import { useTemplates, useUsableRequests } from "./queries";
 
 /** Starts training on approved datasets (FR-077 to FR-079). */
@@ -117,17 +118,16 @@ function ModeForm({ mode, requests, templates, chosen }: ModeFormProps) {
   const router = useRouter();
   const client = useQueryClient();
   const isFederated = mode === "Federated Learning";
-  const parameters = parametersOf(mode);
-  const bounds = templates[0]?.bounds ?? {};
   return (
     <Form
       className="max-w-none"
-      schema={jobSchema(mode, templates)}
+      schema={jobSchema(mode, templates, requests)}
       defaults={{
         requestIds: isFederated ? (chosen ? [chosen] : []) : (chosen ?? ""),
         templateId: templates[0]?.id,
+        modelId: "",
         hyperparameters: Object.fromEntries(
-          parameters.map((name) => [name, bounds[name]?.default ?? ""]),
+          parametersOf(mode).map((name) => [name, templates[0]?.bounds[name]?.default ?? ""]),
         ),
       }}
       submitLabel="Start training"
@@ -163,35 +163,120 @@ function ModeForm({ mode, requests, templates, chosen }: ModeFormProps) {
               }))}
             />
           </FormPart>
-          <FormPart title="Classifier" about="Installed on every node and checked before each run.">
+          <FormPart
+            title="Classifier"
+            about="Use a model that is installed on every node, or one that you designed."
+          >
             <Choices
               name="templateId"
               label="Model"
               options={templates.map((item) => ({
                 value: item.id,
-                label: `${item.name}, version ${item.version}`,
+                label: item.needsModel ? item.name : `${item.name}, version ${item.version}`,
                 description: item.description,
               }))}
             />
+            <OwnModelField requests={requests} templates={templates} />
           </FormPart>
           <FormPart title="Settings" about="The suggested values work for most datasets.">
-            <div className="grid gap-x-6 md:grid-cols-2">
-              {parameters.map((name) => (
-                <TextField
-                  key={name}
-                  name={`hyperparameters.${name}`}
-                  label={parameterLabels[name].label}
-                  hint={`${parameterLabels[name].hint} ${bounds[name]?.minimum} to ${bounds[name]?.maximum}.`}
-                  type="number"
-                  step={name === "learningRate" ? "any" : 1}
-                />
-              ))}
-            </div>
+            <Settings mode={mode} templates={templates} />
           </FormPart>
         </div>
         <Plan requests={requests} templates={templates} isFederated={isFederated} />
       </div>
     </Form>
+  );
+}
+
+type JobValues = {
+  requestIds: string | string[];
+  templateId: string;
+  modelId: string;
+  hyperparameters: Record<string, string | number>;
+};
+
+/** The template and the requests that are chosen in the form now. */
+function useChosen({ requests, templates }: Pick<ModeFormProps, "requests" | "templates">) {
+  const { control } = useFormContext<JobValues>();
+  const [ids, templateId, modelId] = useWatch({
+    control,
+    name: ["requestIds", "templateId", "modelId"],
+  });
+  const chosen = requests.filter((item) => [ids].flat().includes(item.id));
+  const models = usableModels(chosen);
+  return {
+    chosen,
+    models,
+    template: templates.find((item) => item.id === templateId),
+    model: models.find((item) => item.id === modelId),
+  };
+}
+
+/** The own models that every owner of the chosen data allowed (OM-12). */
+function OwnModelField(props: Pick<ModeFormProps, "requests" | "templates">) {
+  const { chosen, models, template } = useChosen(props);
+  if (!template?.needsModel) return null;
+  if (chosen.length > 0 && models.length === 0) {
+    const [request] = chosen;
+    return (
+      <div className="mb-7">
+        <Notice tone="wait" title="No own model may train here yet">
+          The owner of every chosen dataset has to allow the model, and the blockchain has to
+          confirm it.{" "}
+          <Link
+            href={`/requests/${request!.id}`}
+            className="text-blue underline underline-offset-4"
+          >
+            Ask on the page of your request
+          </Link>
+          .
+        </Notice>
+      </div>
+    );
+  }
+  return (
+    <SelectField
+      name="modelId"
+      label="Your model"
+      hint={
+        chosen.length === 0
+          ? "Choose the data first."
+          : "Only models that the owner of every chosen dataset allowed."
+      }
+      options={models.map(({ id, name }) => ({ value: id, label: name }))}
+    />
+  );
+}
+
+/** Each model has its own suggested values. Values that were typed in stay. */
+function Settings({ mode, templates }: Pick<ModeFormProps, "mode" | "templates">) {
+  const { control, getFieldState, resetField } = useFormContext<JobValues>();
+  const templateId = useWatch({ control, name: "templateId" });
+  const bounds = templates.find((item) => item.id === templateId)?.bounds;
+
+  useEffect(() => {
+    for (const name of parametersOf(mode)) {
+      const field = `hyperparameters.${name}` as const;
+      const suggested = bounds?.[name]?.default;
+      if (suggested !== undefined && !getFieldState(field).isDirty) {
+        resetField(field, { defaultValue: suggested });
+      }
+    }
+  }, [mode, bounds, getFieldState, resetField]);
+
+  return (
+    <div className="grid gap-x-6 md:grid-cols-2">
+      {parametersOf(mode).map((name) => (
+        <TextField
+          key={name}
+          name={`hyperparameters.${name}`}
+          label={parameterLabels[name].label}
+          hint={`${parameterLabels[name].hint} ${bounds?.[name]?.minimum} to ${bounds?.[name]?.maximum}.`}
+          type="number"
+          step={name === "learningRate" ? "any" : 1}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -201,10 +286,7 @@ function Plan({
   templates,
   isFederated,
 }: Pick<ModeFormProps, "requests" | "templates"> & { isFederated: boolean }) {
-  const { control } = useFormContext<{ requestIds: string | string[]; templateId: string }>();
-  const [requestIds, templateId] = useWatch({ control, name: ["requestIds", "templateId"] });
-  const chosen = requests.filter((item) => [requestIds].flat().includes(item.id));
-  const model = templates.find((item) => item.id === templateId);
+  const { chosen, template, model } = useChosen({ requests, templates });
   return (
     <aside aria-label="Your job" className="sticky top-24 rounded-card bg-pale p-7 max-xl:hidden">
       <p className="text-sm text-muted">Your job</p>
@@ -227,7 +309,11 @@ function Plan({
           ? "Each node trains on its own data. Only model updates leave the nodes."
           : "The owner’s node trains the model. Only the finished model leaves it."}
       </p>
-      {model && <p className="mt-3 text-sm text-muted">{model.name}</p>}
+      {template && (
+        <p className="mt-3 text-sm break-words text-muted">
+          {template.needsModel && model ? model.name : template.name}
+        </p>
+      )}
     </aside>
   );
 }
