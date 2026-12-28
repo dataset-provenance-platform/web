@@ -7,6 +7,7 @@ import { Confirm } from "@/components/ui/dialog";
 import { Panel } from "@/components/ui/page";
 import { QueryView } from "@/components/ui/query-view";
 import { LicenseDetails } from "@/features/catalog/license";
+import { OwnRequestModels } from "@/features/models/request-models";
 import { api, unwrap } from "@/lib/api/client";
 import type { ResearcherRequest } from "@/lib/api/types";
 
@@ -35,7 +36,10 @@ export function OwnRequest({ id }: { id: string }) {
             }
           />
           <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_23rem]">
-            <RequestFacts request={data} person={["Owner", data.ownerPseudonym]} />
+            <div className="grid gap-6">
+              <OwnRequestModels request={data} />
+              <RequestFacts request={data} person={["Owner", data.ownerPseudonym]} />
+            </div>
             <Panel title="Accepted license">
               <LicenseDetails license={data.license} />
             </Panel>

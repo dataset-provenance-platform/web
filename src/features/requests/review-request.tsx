@@ -1,15 +1,17 @@
 "use client";
 
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useFormContext, useWatch } from "react-hook-form";
 import { z } from "zod";
 
 import { Button, ButtonLink } from "@/components/ui/button";
 import { FormDialog } from "@/components/ui/dialog";
-import { Form, TextArea, TextField } from "@/components/ui/form";
+import { Choices, Form, TextArea, TextField } from "@/components/ui/form";
 import { Panel } from "@/components/ui/page";
-import { QueryView } from "@/components/ui/query-view";
+import { ErrorNotice, QueryView } from "@/components/ui/query-view";
+import { IncomingModels } from "@/features/models/request-models";
 import { api, unwrap } from "@/lib/api/client";
-import type { OwnerRequest } from "@/lib/api/types";
+import type { ModelFacts, OwnerRequest } from "@/lib/api/types";
 import { sharedReason, wholeNumber } from "@/lib/rules";
 
 import { useIncomingRequest } from "./queries";
@@ -33,7 +35,10 @@ export function ReviewRequest({ id }: { id: string }) {
             }
           />
           <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_23rem]">
-            <RequestFacts request={data} person={["Researcher", data.researcherPseudonym]} />
+            <div className="grid gap-6">
+              <IncomingModels models={data.models} />
+              <RequestFacts request={data} person={["Researcher", data.researcherPseudonym]} />
+            </div>
             <div className="grid gap-6 max-xl:order-first xl:sticky xl:top-24">
               {data.state === "Pending" && (
                 <Panel
@@ -48,6 +53,15 @@ export function ReviewRequest({ id }: { id: string }) {
                   </div>
                 </Panel>
               )}
+              {data.state === "Approved" && waitingModel(data) && (
+                <Panel
+                  title="Your decision"
+                  lead="Only about the model. The access that you approved stays as it is."
+                  className="border-ink"
+                >
+                  <DecideModel request={data} model={waitingModel(data)!} />
+                </Panel>
+              )}
               <Panel title="Accepted license" tone="soft">
                 <p className="font-serif text-[19px] leading-snug">{data.acceptedLicense}</p>
               </Panel>
@@ -59,16 +73,28 @@ export function ReviewRequest({ id }: { id: string }) {
   );
 }
 
+const waitingModel = (request: OwnerRequest) =>
+  request.models.find((item) => item.state === "Pending")?.model;
+
 function useDecision(id: string) {
   const client = useQueryClient();
   const path = { request_id: id };
   const refresh = () => client.invalidateQueries({ queryKey: ["requests"] });
   return {
-    approve: async (approvedDays: number) => {
+    approve: async (terms: Approval) => {
       await unwrap(
         api.POST("/api/requests/incoming/{request_id}/decision", {
           params: { path },
-          body: { decision: "Approve", approvedDays },
+          body: { decision: "Approve", ...terms },
+        }),
+      );
+      await refresh();
+    },
+    decideModel: async (modelId: string, reason?: string) => {
+      await unwrap(
+        api.POST("/api/requests/incoming/{request_id}/models/{model_id}/decision", {
+          params: { path: { ...path, model_id: modelId } },
+          body: { decision: reason ? "Reject" : "Approve", reason },
         }),
       );
       await refresh();
@@ -94,14 +120,39 @@ function useDecision(id: string) {
   };
 }
 
+type Approval = { approvedDays: number; allowModel?: boolean; modelReason?: string };
+
+/** Days of access, and a yes or no to the model when the request names one (OM-09). */
+function approval(request: OwnerRequest) {
+  const access = z.object({ approvedDays: wholeNumber(7, request.requestedDays) });
+  if (!waitingModel(request)) return access;
+  return access
+    .extend({
+      model: z.enum(["yes", "no"], "Decide about the model as well."),
+      modelReason: z.string(),
+    })
+    .superRefine(({ model, modelReason }, context) => {
+      const checked = sharedReason.safeParse(modelReason);
+      if (model === "yes" || checked.success) return;
+      const { message } = checked.error.issues[0]!;
+      context.addIssue({ code: "custom", path: ["modelReason"], message });
+    })
+    .transform(({ model, modelReason, approvedDays }) =>
+      model === "yes"
+        ? { approvedDays, allowModel: true }
+        : { approvedDays, allowModel: false, modelReason: modelReason.trim() },
+    );
+}
+
 function Approve({ request }: { request: OwnerRequest }) {
   const { approve } = useDecision(request.id);
+  const model = waitingModel(request);
   return (
-    <Form
-      schema={z.object({ approvedDays: wholeNumber(7, request.requestedDays) })}
-      defaults={{ approvedDays: request.requestedDays }}
+    <Form<Record<string, unknown>, Approval>
+      schema={approval(request)}
+      defaults={{ approvedDays: request.requestedDays, modelReason: "" }}
       submitLabel="Approve access"
-      onSubmit={({ approvedDays }) => approve(approvedDays)}
+      onSubmit={approve}
     >
       <TextField
         name="approvedDays"
@@ -112,7 +163,58 @@ function Approve({ request }: { request: OwnerRequest }) {
         hint={`The researcher asked for ${request.requestedDays} days. You can approve fewer, but at least 7.`}
         className="max-w-32"
       />
+      {model && <ModelAnswer model={model} />}
     </Form>
+  );
+}
+
+function ModelAnswer({ model }: { model: ModelFacts }) {
+  const { control } = useFormContext<{ model?: string }>();
+  const isRefused = useWatch({ control, name: "model" }) === "no";
+  return (
+    <>
+      <Choices
+        name="model"
+        label={`May they train “${model.name}”?`}
+        options={[
+          { value: "yes", label: "Yes, allow this model" },
+          { value: "no", label: "No, only the installed models" },
+        ]}
+      />
+      {isRefused && (
+        <TextArea
+          name="modelReason"
+          label="Reason"
+          rows={4}
+          hint="20 to 500 characters. The researcher will read it."
+        />
+      )}
+    </>
+  );
+}
+
+/** A later question about another model, under an access that is already approved (OM-10). */
+function DecideModel({ request, model }: { request: OwnerRequest; model: ModelFacts }) {
+  const { decideModel } = useDecision(request.id);
+  const allow = useMutation({ mutationFn: () => decideModel(model.id) });
+  return (
+    <div className="grid gap-5">
+      <Button look="primary" busy={allow.isPending} onClick={() => allow.mutate()}>
+        Allow this model
+      </Button>
+      {allow.error && <ErrorNotice error={allow.error} />}
+      <div className="flex items-center justify-between gap-4 border-t border-line pt-5 text-sm text-muted">
+        Or refuse with a reason
+        <ReasonDialog
+          action="Refuse"
+          title="Refuse this model?"
+          effect={`may not train “${model.name}” on ${request.datasetTitle}. Their access and the installed models stay.`}
+          submitLabel="Refuse model"
+          request={request}
+          onSubmit={(reason) => decideModel(model.id, reason)}
+        />
+      </div>
+    </div>
   );
 }
 
