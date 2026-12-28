@@ -2,6 +2,7 @@
 
 import { type ChangeEvent, useId, useState } from "react";
 
+import { fileInput } from "@/components/ui/form";
 import { Notice } from "@/components/ui/page";
 import { sha256 } from "@/lib/sha256";
 
@@ -23,12 +24,7 @@ export function FileCheck({ expected }: { expected: string }) {
         Check a downloaded model file
       </label>
       <p className="text-sm text-muted">The file stays on your computer.</p>
-      <input
-        id={id}
-        type="file"
-        onChange={(event) => void check(event)}
-        className="w-full rounded-[20px] border border-dashed border-field p-4 text-sm file:mr-4 file:rounded-full file:border file:border-solid file:border-ink file:bg-white file:px-4 file:py-2 file:text-[13px] hover:border-ink"
-      />
+      <input id={id} type="file" onChange={(event) => void check(event)} className={fileInput} />
       <div aria-live="polite">
         {result && (
           <Notice

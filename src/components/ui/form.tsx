@@ -126,6 +126,9 @@ function useField({ name, hint }: Pick<FieldProps, "name" | "hint">) {
 const control =
   "w-full rounded-md border border-field bg-white px-3.5 py-2.5 leading-6 inside:px-4 inside:py-3 inside:hover:border-ink aria-invalid:border-bad aria-invalid:bg-bad-pale disabled:bg-soft disabled:text-muted";
 
+export const fileInput =
+  "w-full rounded-[20px] border border-dashed border-field p-4 text-sm file:mr-4 file:rounded-full file:border file:border-solid file:border-ink file:bg-white file:px-4 file:py-2 file:text-[13px] hover:border-ink aria-invalid:border-bad aria-invalid:bg-bad-pale";
+
 type FrameProps = FieldProps & { id: string; error?: string; children: ReactNode };
 
 function Frame({ id, label, hint, optional, error, children }: FrameProps) {
@@ -323,6 +326,40 @@ export function Choices({
       </div>
       <FieldError id={id} error={error} />
     </fieldset>
+  );
+}
+
+/** A file whose content is sent with the form, as Base64 text. */
+export function FileField({
+  name,
+  label,
+  hint,
+  optional,
+  ...input
+}: FieldProps & Omit<ComponentProps<"input">, "name" | "type">) {
+  const { id, error, control: field } = useField({ name, hint });
+  const { setValue } = useFormContext();
+  const read = (file?: File) => {
+    const set = (value: string | null) =>
+      setValue(name, value, { shouldDirty: true, shouldValidate: Boolean(error) });
+    if (!file) return set(null);
+    const reader = new FileReader();
+    // The text before the comma only names the type of the file.
+    reader.onload = () => set(String(reader.result).split(",")[1] ?? "");
+    reader.readAsDataURL(file);
+  };
+  return (
+    <Frame {...{ name, label, hint, optional }} id={id} error={error}>
+      <input
+        {...input}
+        id={id}
+        type="file"
+        aria-invalid={field["aria-invalid"]}
+        aria-describedby={field["aria-describedby"]}
+        onChange={(event) => read(event.target.files?.[0])}
+        className={fileInput}
+      />
+    </Frame>
   );
 }
 
