@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   agentRules: false,
+  // A new model can carry its starting weights. The backend refuses anything larger.
+  experimental: { proxyClientMaxBodySize: "30mb" },
   headers: async () => [
     {
       source: "/:path*",

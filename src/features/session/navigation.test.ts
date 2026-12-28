@@ -15,6 +15,7 @@ describe("menu (UI-1)", () => {
     expect(mayOpen("Administrator", "/incoming/1")).toBe(false);
     expect(mayOpen("Dataset Owner", "/catalog/1/request")).toBe(false);
     expect(mayOpen("Dataset Owner", "/catalog/1")).toBe(true);
+    expect(mayOpen("Dataset Owner", "/models/1")).toBe(false);
   });
 
   it("marks the closest entry", () => {
