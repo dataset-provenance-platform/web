@@ -18,6 +18,7 @@ const templates: Template[] = [
       learningRate: { minimum: 0.0001, maximum: 0.1, default: 0.01 },
       batchSize: { minimum: 8, maximum: 128, default: 32 },
     },
+    needsModel: false,
   },
 ];
 

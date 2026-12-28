@@ -3521,6 +3521,244 @@
         }
       }
     },
+    "/api/requests/mine/{request_id}/models": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Ask to train another own model",
+        "description": "Permitted for: Researcher.",
+        "operationId": "ask_for_model_api_requests_mine__request_id__models_post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelQuestion"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearcherRequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/requests/mine/{request_id}/models/{model_id}/withdraw": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Withdraw the question about a model",
+        "description": "Permitted for: Researcher.",
+        "operationId": "withdraw_model_api_requests_mine__request_id__models__model_id__withdraw_post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResearcherRequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/requests/incoming": {
       "get": {
         "tags": [
@@ -3564,6 +3802,18 @@
               ],
               "title": "State"
             }
+          },
+          {
+            "name": "open_model_question",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Only requests with a model that the caller has not decided on",
+              "default": false,
+              "title": "Open Model Question"
+            },
+            "description": "Only requests with a model that the caller has not decided on"
           }
         ],
         "responses": {
@@ -3878,6 +4128,135 @@
         }
       }
     },
+    "/api/requests/incoming/{request_id}/models/{model_id}/decision": {
+      "post": {
+        "tags": [
+          "Access requests"
+        ],
+        "summary": "Allow or refuse an own model",
+        "description": "Permitted for: Dataset Owner.",
+        "operationId": "decide_model_api_requests_incoming__request_id__models__model_id__decision_post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "request_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Request Id"
+            }
+          },
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelDecision"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerRequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/requests/incoming/{request_id}/revoke": {
       "post": {
         "tags": [
@@ -3920,6 +4299,1045 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OwnerRequestView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/models": {
+      "get": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "List the caller's own models",
+        "description": "Permitted for: Researcher.",
+        "operationId": "mine_api_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModelFacts"
+                  },
+                  "type": "array",
+                  "title": "Response Mine Api Models Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Save a design as a new model",
+        "description": "Permitted for: Researcher.",
+        "operationId": "create_api_models_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelFacts"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/models/options": {
+      "get": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "List the layers and settings of a design",
+        "description": "Permitted for: Researcher.",
+        "operationId": "options_api_models_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesignOptions"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/models/check": {
+      "post": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Check a design without saving it",
+        "description": "Permitted for: Researcher.",
+        "operationId": "check_api_models_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DesignCheck"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/models/code": {
+      "post": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Write a design as PyTorch code",
+        "description": "Permitted for: Researcher.",
+        "operationId": "code_of_design_api_models_code_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DesignBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/models/from-result": {
+      "post": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Make a new model from a trained result",
+        "description": "Permitted for: Researcher.",
+        "operationId": "create_from_result_api_models_from_result_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelFromResult"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelFacts"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ]
+      }
+    },
+    "/api/models/{model_id}": {
+      "get": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Show one of the caller's own models",
+        "description": "Permitted for: Researcher.",
+        "operationId": "model_api_models__model_id__get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/models/{model_id}/design": {
+      "get": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Download the design (JSON)",
+        "description": "Permitted for: Researcher.",
+        "operationId": "design_api_models__model_id__design_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/models/{model_id}/code": {
+      "get": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Download the PyTorch code",
+        "description": "Permitted for: Researcher.",
+        "operationId": "code_api_models__model_id__code_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/models/{model_id}/delete": {
+      "post": {
+        "tags": [
+          "Own models"
+        ],
+        "summary": "Erase the design and weights of a model",
+        "description": "Permitted for: Researcher.",
+        "operationId": "delete_api_models__model_id__delete_post",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
                 }
               }
             }
@@ -4797,6 +6215,108 @@
         "summary": "Download the model parameters file",
         "description": "Permitted for: Researcher.",
         "operationId": "model_api_jobs__job_id__results_model_get",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "description": "The request could not be read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in, or the session has ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted for this role or caller",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Not possible in the current state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A field is missing or out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs/{job_id}/results/code": {
+      "get": {
+        "tags": [
+          "Results"
+        ],
+        "summary": "Download PyTorch code for the model file",
+        "description": "Permitted for: Researcher.",
+        "operationId": "code_api_jobs__job_id__results_code_get",
         "security": [
           {
             "OAuth2PasswordBearer": []
@@ -8706,6 +10226,8 @@
           "transaction-retry",
           "verification-mismatch",
           "chain-check",
+          "own-model-create",
+          "own-model-delete",
           "model-download",
           "metrics-download",
           "account-create",
@@ -8721,6 +10243,32 @@
           "data-export"
         ],
         "title": "Action"
+      },
+      "ActivationLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "activation",
+            "title": "Type"
+          },
+          "function": {
+            "type": "string",
+            "enum": [
+              "relu",
+              "gelu",
+              "tanh"
+            ],
+            "title": "Function"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "function"
+        ],
+        "title": "ActivationLayer",
+        "description": "Bends the values, so that the next layer can learn more than straight lines."
       },
       "AdministratorCreation": {
         "properties": {
@@ -8764,6 +10312,37 @@
           "password"
         ],
         "title": "AdministratorCreation"
+      },
+      "AttentionLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "attention",
+            "title": "Type"
+          },
+          "heads": {
+            "type": "integer",
+            "maximum": 8.0,
+            "minimum": 1.0,
+            "title": "Heads"
+          },
+          "units": {
+            "type": "integer",
+            "maximum": 1024.0,
+            "minimum": 8.0,
+            "title": "Units",
+            "description": "Width of the small network inside the block"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "heads",
+          "units"
+        ],
+        "title": "AttentionLayer",
+        "description": "Lets every piece of the text look at all others: one transformer encoder block."
       },
       "AuditEntryView": {
         "properties": {
@@ -9237,7 +10816,8 @@
           "recordVersion",
           "setDatasetStatus",
           "recordDecision",
-          "recordJobEvent"
+          "recordJobEvent",
+          "recordModelDecision"
         ],
         "title": "ChainEvent"
       },
@@ -9308,6 +10888,24 @@
         "title": "ChainView",
         "description": "The blockchain state shown next to every action that writes to the chain (UI-7)."
       },
+      "Choice": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "Choice"
+      },
       "ComponentStatus": {
         "properties": {
           "name": {
@@ -9345,6 +10943,41 @@
           "details"
         ],
         "title": "ComponentStatus"
+      },
+      "ConvolutionLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "convolution",
+            "title": "Type"
+          },
+          "filters": {
+            "type": "integer",
+            "maximum": 256.0,
+            "minimum": 4.0,
+            "title": "Filters"
+          },
+          "widths": {
+            "items": {
+              "type": "integer",
+              "maximum": 15.0,
+              "minimum": 1.0
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Widths"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "filters",
+          "widths"
+        ],
+        "title": "ConvolutionLayer",
+        "description": "Looks for patterns of a few neighbouring pieces, with one group of filters per width."
       },
       "Dashboard": {
         "properties": {
@@ -9543,6 +11176,16 @@
               }
             ],
             "title": "Endedat"
+          },
+          "ownModel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -9554,7 +11197,8 @@
           "mode",
           "state",
           "startedAt",
-          "endedAt"
+          "endedAt",
+          "ownModel"
         ],
         "title": "DatasetJobView",
         "description": "A job as the owner of a dataset sees it (FR-085)."
@@ -9765,6 +11409,30 @@
               }
             ],
             "title": "Reason"
+          },
+          "allowModel": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allowmodel"
+          },
+          "modelReason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelreason"
           }
         },
         "additionalProperties": false,
@@ -9781,6 +11449,179 @@
           "Reject"
         ],
         "title": "DecisionKind"
+      },
+      "DenseLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "dense",
+            "title": "Type"
+          },
+          "units": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 2.0,
+            "title": "Units"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "units"
+        ],
+        "title": "DenseLayer",
+        "description": "Connects every value with every unit."
+      },
+      "DesignBody": {
+        "properties": {
+          "design": {
+            "$ref": "#/components/schemas/ModelDesign"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "design"
+        ],
+        "title": "DesignBody"
+      },
+      "DesignCheck": {
+        "properties": {
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/LayerView"
+            },
+            "type": "array",
+            "title": "Layers"
+          },
+          "learnedNumbers": {
+            "type": "integer",
+            "title": "Learnednumbers"
+          },
+          "maxLearnedNumbers": {
+            "type": "integer",
+            "title": "Maxlearnednumbers"
+          },
+          "intermediateValues": {
+            "type": "integer",
+            "title": "Intermediatevalues"
+          },
+          "maxIntermediateValues": {
+            "type": "integer",
+            "title": "Maxintermediatevalues"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array",
+            "title": "Problems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "layers",
+          "learnedNumbers",
+          "maxLearnedNumbers",
+          "intermediateValues",
+          "maxIntermediateValues",
+          "problems"
+        ],
+        "title": "DesignCheck",
+        "description": "Whether a design can be trained, and how large it is (OM-04)."
+      },
+      "DesignOptions": {
+        "properties": {
+          "textSettings": {
+            "items": {
+              "$ref": "#/components/schemas/SettingOption"
+            },
+            "type": "array",
+            "title": "Textsettings"
+          },
+          "layers": {
+            "items": {
+              "$ref": "#/components/schemas/LayerOption"
+            },
+            "type": "array",
+            "title": "Layers"
+          },
+          "startingDesigns": {
+            "items": {
+              "$ref": "#/components/schemas/StartingDesign"
+            },
+            "type": "array",
+            "title": "Startingdesigns"
+          },
+          "maxLayers": {
+            "type": "integer",
+            "title": "Maxlayers"
+          },
+          "maxLength": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Maxlength"
+          }
+        },
+        "type": "object",
+        "required": [
+          "textSettings",
+          "layers",
+          "startingDesigns",
+          "maxLayers",
+          "maxLength"
+        ],
+        "title": "DesignOptions",
+        "description": "Everything that a researcher can choose while designing a model."
+      },
+      "DropoutLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "dropout",
+            "title": "Type"
+          },
+          "share": {
+            "type": "number",
+            "maximum": 0.8,
+            "minimum": 0.05,
+            "title": "Share"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "share"
+        ],
+        "title": "DropoutLayer",
+        "description": "Hides some values at random during training, against learning by heart."
+      },
+      "EmbeddingLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "embedding",
+            "title": "Type"
+          },
+          "size": {
+            "type": "integer",
+            "maximum": 256.0,
+            "minimum": 4.0,
+            "title": "Size"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "size"
+        ],
+        "title": "EmbeddingLayer",
+        "description": "Gives every number of the text a row of learned values."
       },
       "ErrorBody": {
         "properties": {
@@ -10133,6 +11974,19 @@
             "maxLength": 60,
             "title": "Templateid"
           },
+          "modelId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelid",
+            "description": "An own model that every owner allowed, for its template only"
+          },
           "hyperparameters": {
             "additionalProperties": {
               "type": "number"
@@ -10226,6 +12080,16 @@
               }
             ],
             "title": "Failurereason"
+          },
+          "ownModel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -10239,7 +12103,8 @@
           "queuedAt",
           "startedAt",
           "endedAt",
-          "failureReason"
+          "failureReason",
+          "ownModel"
         ],
         "title": "JobSummary"
       },
@@ -10308,6 +12173,16 @@
             ],
             "title": "Failurereason"
           },
+          "ownModel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "templateName": {
             "type": "string",
             "title": "Templatename"
@@ -10365,6 +12240,7 @@
           "startedAt",
           "endedAt",
           "failureReason",
+          "ownModel",
           "templateName",
           "templateVersion",
           "hyperparameters",
@@ -10388,6 +12264,83 @@
           "Other"
         ],
         "title": "Language"
+      },
+      "LayerOption": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "needsPositions": {
+            "type": "boolean",
+            "title": "Needspositions"
+          },
+          "settings": {
+            "items": {
+              "$ref": "#/components/schemas/SettingOption"
+            },
+            "type": "array",
+            "title": "Settings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "explanation",
+          "needsPositions",
+          "settings"
+        ],
+        "title": "LayerOption"
+      },
+      "LayerView": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "positions": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Positions"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "learnedNumbers": {
+            "type": "integer",
+            "title": "Learnednumbers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "name",
+          "positions",
+          "size",
+          "learnedNumbers"
+        ],
+        "title": "LayerView",
+        "description": "What one layer does to a text."
       },
       "LicenseTemplateCreation": {
         "properties": {
@@ -10727,6 +12680,278 @@
         "title": "MetricView",
         "description": "Aggregate metrics of one epoch or round."
       },
+      "ModelCreation": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 3,
+            "title": "Name"
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 20,
+            "title": "Purpose",
+            "description": "What the model is for. The owner of a dataset reads this."
+          },
+          "design": {
+            "$ref": "#/components/schemas/ModelDesign"
+          },
+          "startingWeights": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 26666670
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startingweights",
+            "description": "Optional NumPy .npz file in Base64, with the arrays that the design needs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "purpose",
+          "design"
+        ],
+        "title": "ModelCreation"
+      },
+      "ModelDecision": {
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/DecisionKind"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "title": "ModelDecision"
+      },
+      "ModelDesign": {
+        "properties": {
+          "text": {
+            "$ref": "#/components/schemas/TextSettings"
+          },
+          "layers": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/EmbeddingLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/PositionLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/ConvolutionLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/RecurrentLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/AttentionLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/NormalizationLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/ActivationLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/DropoutLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/PoolingLayer"
+                },
+                {
+                  "$ref": "#/components/schemas/DenseLayer"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "activation": "#/components/schemas/ActivationLayer",
+                  "attention": "#/components/schemas/AttentionLayer",
+                  "convolution": "#/components/schemas/ConvolutionLayer",
+                  "dense": "#/components/schemas/DenseLayer",
+                  "dropout": "#/components/schemas/DropoutLayer",
+                  "embedding": "#/components/schemas/EmbeddingLayer",
+                  "normalization": "#/components/schemas/NormalizationLayer",
+                  "pooling": "#/components/schemas/PoolingLayer",
+                  "position": "#/components/schemas/PositionLayer",
+                  "recurrent": "#/components/schemas/RecurrentLayer"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 16,
+            "minItems": 2,
+            "title": "Layers"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "layers"
+        ],
+        "title": "ModelDesign",
+        "description": "The output layer is not listed: it follows from the labels of the dataset."
+      },
+      "ModelFacts": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "fingerprint": {
+            "type": "string",
+            "title": "Fingerprint"
+          },
+          "layerCount": {
+            "type": "integer",
+            "title": "Layercount"
+          },
+          "learnedNumbers": {
+            "type": "integer",
+            "title": "Learnednumbers"
+          },
+          "startsFrom": {
+            "$ref": "#/components/schemas/StartingPoint"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "purpose",
+          "fingerprint",
+          "layerCount",
+          "learnedNumbers",
+          "startsFrom",
+          "createdAt"
+        ],
+        "title": "ModelFacts",
+        "description": "What the owner of a dataset is told about a model (OM-08). It never shows the design."
+      },
+      "ModelFromResult": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 3,
+            "title": "Name"
+          },
+          "purpose": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 20,
+            "title": "Purpose",
+            "description": "What the model is for. The owner of a dataset reads this."
+          },
+          "jobId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Jobid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "purpose",
+          "jobId"
+        ],
+        "title": "ModelFromResult"
+      },
+      "ModelQuestion": {
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Modelid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "modelId"
+        ],
+        "title": "ModelQuestion"
+      },
+      "ModelReference": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "fingerprint": {
+            "type": "string",
+            "title": "Fingerprint"
+          },
+          "isDeleted": {
+            "type": "boolean",
+            "title": "Isdeleted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "fingerprint",
+          "isDeleted"
+        ],
+        "title": "ModelReference",
+        "description": "An own model in the history of a job. The researcher may have deleted it since."
+      },
+      "ModelRequestState": {
+        "type": "string",
+        "enum": [
+          "Pending",
+          "Approved",
+          "Rejected",
+          "Closed"
+        ],
+        "title": "ModelRequestState",
+        "description": "An owner's answer to a researcher's own model."
+      },
       "ModelScore": {
         "properties": {
           "accuracy": {
@@ -10754,6 +12979,166 @@
           "communicationBytes"
         ],
         "title": "ModelScore"
+      },
+      "ModelUse": {
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Requestid"
+          },
+          "datasetTitle": {
+            "type": "string",
+            "title": "Datasettitle"
+          },
+          "requestState": {
+            "$ref": "#/components/schemas/RequestState"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ModelRequestState"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "askedAt": {
+            "type": "string",
+            "title": "Askedat"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedat"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChainView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "requestId",
+          "datasetTitle",
+          "requestState",
+          "state",
+          "reason",
+          "askedAt",
+          "decidedAt",
+          "chain"
+        ],
+        "title": "ModelUse",
+        "description": "An access request in which the researcher asked for this model."
+      },
+      "ModelView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "fingerprint": {
+            "type": "string",
+            "title": "Fingerprint"
+          },
+          "layerCount": {
+            "type": "integer",
+            "title": "Layercount"
+          },
+          "learnedNumbers": {
+            "type": "integer",
+            "title": "Learnednumbers"
+          },
+          "startsFrom": {
+            "$ref": "#/components/schemas/StartingPoint"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          },
+          "design": {
+            "$ref": "#/components/schemas/ModelDesign"
+          },
+          "check": {
+            "$ref": "#/components/schemas/DesignCheck"
+          },
+          "labelNames": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labelnames"
+          },
+          "uses": {
+            "items": {
+              "$ref": "#/components/schemas/ModelUse"
+            },
+            "type": "array",
+            "title": "Uses"
+          },
+          "keptBecause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keptbecause"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "purpose",
+          "fingerprint",
+          "layerCount",
+          "learnedNumbers",
+          "startsFrom",
+          "createdAt",
+          "design",
+          "check",
+          "labelNames",
+          "uses",
+          "keptBecause"
+        ],
+        "title": "ModelView",
+        "description": "The whole model, for its researcher only."
       },
       "NodeRegistration": {
         "properties": {
@@ -10883,6 +13268,22 @@
         ],
         "title": "NodeView",
         "description": "A node as seen by an Administrator. The API key is never returned."
+      },
+      "NormalizationLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "normalization",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "NormalizationLayer",
+        "description": "Keeps the values in a steady range, which makes deep designs easier to train."
       },
       "NotificationPage": {
         "properties": {
@@ -11375,6 +13776,13 @@
               }
             ]
           },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/RequestModelView"
+            },
+            "type": "array",
+            "title": "Models"
+          },
           "researcherPseudonym": {
             "type": "string",
             "title": "Researcherpseudonym"
@@ -11409,6 +13817,7 @@
           "expiresAt",
           "decisionReason",
           "chain",
+          "models",
           "researcherPseudonym",
           "acceptedLicense",
           "licenseAcceptedAt",
@@ -11806,6 +14215,47 @@
         ],
         "title": "PlatformSettings"
       },
+      "PoolingLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "pooling",
+            "title": "Type"
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "average",
+              "maximum"
+            ],
+            "title": "Method"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "method"
+        ],
+        "title": "PoolingLayer",
+        "description": "Combines all positions of the text into one row."
+      },
+      "PositionLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "position",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "PositionLayer",
+        "description": "Adds learned values that tell the model where in the text a piece stands."
+      },
       "ProfileView": {
         "properties": {
           "fullName": {
@@ -11988,6 +14438,43 @@
         "title": "RecordView",
         "description": "A blockchain record as an Administrator sees it (FR-075)."
       },
+      "RecurrentLayer": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "recurrent",
+            "title": "Type"
+          },
+          "cell": {
+            "type": "string",
+            "enum": [
+              "gru",
+              "lstm"
+            ],
+            "title": "Cell"
+          },
+          "units": {
+            "type": "integer",
+            "maximum": 256.0,
+            "minimum": 4.0,
+            "title": "Units"
+          },
+          "bothDirections": {
+            "type": "boolean",
+            "title": "Bothdirections"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "cell",
+          "units",
+          "bothDirections"
+        ],
+        "title": "RecurrentLayer",
+        "description": "Reads the text in order and remembers what came before."
+      },
       "References": {
         "properties": {
           "fingerprint": {
@@ -12101,6 +14588,63 @@
         ],
         "title": "Registration"
       },
+      "RequestModelView": {
+        "properties": {
+          "model": {
+            "$ref": "#/components/schemas/ModelFacts"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ModelRequestState"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "askedAt": {
+            "type": "string",
+            "title": "Askedat"
+          },
+          "decidedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decidedat"
+          },
+          "chain": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChainView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "state",
+          "reason",
+          "askedAt",
+          "decidedAt",
+          "chain"
+        ],
+        "title": "RequestModelView",
+        "description": "A model that a researcher asked to train under one access request."
+      },
       "RequestState": {
         "type": "string",
         "enum": [
@@ -12149,6 +14693,19 @@
             "pattern": "^[0-9a-f]{64}$",
             "title": "Licensereference",
             "description": "Reference of the exact license that was shown"
+          },
+          "modelId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelid",
+            "description": "An own model to train. Installed templates need no permission."
           }
         },
         "additionalProperties": false,
@@ -12268,6 +14825,13 @@
               }
             ]
           },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/RequestModelView"
+            },
+            "type": "array",
+            "title": "Models"
+          },
           "ownerPseudonym": {
             "type": "string",
             "title": "Ownerpseudonym"
@@ -12308,6 +14872,7 @@
           "expiresAt",
           "decisionReason",
           "chain",
+          "models",
           "ownerPseudonym",
           "license",
           "licenseAcceptedAt",
@@ -12400,6 +14965,16 @@
             },
             "type": "array",
             "title": "Licenses"
+          },
+          "ownModel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelReference"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -12419,7 +14994,8 @@
           "safeguards",
           "resultHash",
           "metrics",
-          "licenses"
+          "licenses",
+          "ownModel"
         ],
         "title": "ResultView",
         "description": "The results page of a Completed job (FR-102)."
@@ -12476,6 +15052,89 @@
         ],
         "title": "SessionView"
       },
+      "SettingOption": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "whole",
+              "decimal",
+              "choice",
+              "switch",
+              "list"
+            ],
+            "title": "Kind"
+          },
+          "minimum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum"
+          },
+          "maximum": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum"
+          },
+          "maxItems": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxitems"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/Choice"
+            },
+            "type": "array",
+            "title": "Choices"
+          },
+          "default": {
+            "title": "Default"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "title",
+          "explanation",
+          "kind",
+          "minimum",
+          "maximum",
+          "maxItems",
+          "choices",
+          "default"
+        ],
+        "title": "SettingOption"
+      },
       "SignIn": {
         "properties": {
           "email": {
@@ -12508,6 +15167,38 @@
           "examples"
         ],
         "title": "Sort"
+      },
+      "StartingDesign": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "design": {
+            "$ref": "#/components/schemas/ModelDesign"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "explanation",
+          "design"
+        ],
+        "title": "StartingDesign"
+      },
+      "StartingPoint": {
+        "type": "string",
+        "enum": [
+          "Random values",
+          "Weights of the researcher",
+          "An earlier result"
+        ],
+        "title": "StartingPoint",
+        "description": "Where the first values of an own model come from."
       },
       "SubjectAreaChange": {
         "properties": {
@@ -12653,6 +15344,10 @@
             },
             "type": "object",
             "title": "Bounds"
+          },
+          "needsModel": {
+            "type": "boolean",
+            "title": "Needsmodel"
           }
         },
         "type": "object",
@@ -12662,9 +15357,46 @@
           "version",
           "description",
           "modes",
-          "bounds"
+          "bounds",
+          "needsModel"
         ],
         "title": "TemplateView"
+      },
+      "TextSettings": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "characters",
+              "words",
+              "letter-groups"
+            ],
+            "title": "Method"
+          },
+          "entries": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": 64.0,
+            "title": "Entries",
+            "description": "Different numbers that a piece can get"
+          },
+          "length": {
+            "type": "integer",
+            "maximum": 4500.0,
+            "minimum": 16.0,
+            "title": "Length",
+            "description": "Pieces that are read from each text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "method",
+          "entries",
+          "length"
+        ],
+        "title": "TextSettings",
+        "description": "How a text becomes a row of whole numbers."
       },
       "Timeline": {
         "properties": {
@@ -12784,6 +15516,17 @@
               }
             ],
             "title": "Resulthash"
+          },
+          "modelReference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelreference"
           }
         },
         "type": "object",
