@@ -18,7 +18,7 @@ import { api, unwrap } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
 import type { Account, Role } from "@/lib/api/types";
 import { formatDate, formatDateTime, NONE } from "@/lib/format";
-import { email, newPassword, reason, text } from "@/lib/rules";
+import { checkPasswordIdentity, email, newPassword, reason, text } from "@/lib/rules";
 import { useUrlState } from "@/lib/use-url-state";
 
 type AccountState = components["schemas"]["AccountState"];
@@ -214,12 +214,14 @@ function ChangeState({ account, change }: { account: Account; change: "suspend" 
   );
 }
 
-const administrator = z.object({
-  fullName: text(2, 150),
-  email,
-  password: newPassword,
-  institution: text(0, 200),
-});
+const administrator = z
+  .object({
+    fullName: text(2, 150),
+    email,
+    password: newPassword,
+    institution: text(0, 200),
+  })
+  .superRefine(checkPasswordIdentity);
 
 /** Administrator accounts can only be created here (FR-113). */
 function CreateAdministrator() {

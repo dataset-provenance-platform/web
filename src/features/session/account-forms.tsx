@@ -12,7 +12,7 @@ import { Choices, Form, PasswordField, TextField } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/page";
 import { api, unwrap } from "@/lib/api/client";
-import { email, newPassword, text } from "@/lib/rules";
+import { checkPasswordIdentity, email, newPassword, text } from "@/lib/rules";
 
 import { AuthSide, IdentityPreview } from "./auth-side";
 
@@ -97,13 +97,15 @@ function OtherPage({
   );
 }
 
-const registration = z.object({
-  role: z.enum(["Dataset Owner", "Researcher"], "Choose how you want to take part."),
-  fullName: text(2, 100),
-  email,
-  password: newPassword,
-  institution: text(0, 150),
-});
+const registration = z
+  .object({
+    role: z.enum(["Dataset Owner", "Researcher"], "Choose how you want to take part."),
+    fullName: text(2, 100),
+    email,
+    password: newPassword,
+    institution: text(0, 150),
+  })
+  .superRefine(checkPasswordIdentity);
 
 const filled = "filled in";
 
