@@ -48,6 +48,18 @@ npx playwright install chromium     # or E2E_BROWSER=chrome with an installed Ch
 npm run e2e
 ```
 
+These same tests run on GitHub for every pull request, on Chrome, and on Firefox and Microsoft Edge
+once a week; see [`.github/workflows/e2e.yml`](.github/workflows/e2e.yml). The workflow clones `api`,
+`contracts` and `federated-learning` beside `web`, starts the platform with generated data, and runs
+`npm run e2e`. To repeat a failed run on your own computer, use the same data source and the browser
+the run used, then read the report that the run kept as an artifact:
+
+```bash
+python3 deploy/setup.py --source synthetic   # in api; the generated data the workflow uses
+E2E_BROWSER=chrome npm run e2e               # chrome, firefox or msedge, whichever run failed
+npx playwright show-report                    # the report; or open the run's playwright-<browser> artifact
+```
+
 ## Structure
 
 | Folder | Content |

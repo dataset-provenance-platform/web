@@ -1,0 +1,72 @@
+name: Browser tests
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule:
+    # Monday 06:00 UTC: the weekly run also covers Firefox and Microsoft Edge.
+    - cron: "0 6 * * 1"
+permissions: { contents: read }
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    # The run builds the platform images and trains on three nodes; it should still stay well under
+    # the 20 minutes the issue asks for. The limit guards against a hung container.
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # Chrome on every pull request and push; Firefox and Edge only on the weekly schedule.
+      matrix:
+        browser: ${{ github.event_name == 'schedule' && fromJSON('["chrome", "firefox", "msedge"]') || fromJSON('["chrome"]') }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: web }
+      # A change that spans repositories uses one branch name in all of them; otherwise main, the
+      # same rule as the CI of api.
+      - name: Get api, contracts and the training services
+        env:
+          BRANCH: ${{ github.head_ref || 'main' }}
+          URL: https://github.com/dataset-provenance-platform
+        run: |
+          for name in api contracts federated-learning; do
+            git clone --depth 1 --branch "$BRANCH" "$URL/$name.git" "$name" \
+              || git clone --depth 1 "$URL/$name.git" "$name"
+          done
+      # The training image carries PyTorch and is large. Remove SDKs the runner ships but we never
+      # use, then show what memory and disk are left.
+      - name: Make room on the runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+          free -h
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - name: Start the platform with generated data
+        run: python3 api/deploy/setup.py --source synthetic
+      - name: Install the ${{ matrix.browser }} browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+        working-directory: web
+      - name: Run the browser tests
+        env:
+          E2E_BROWSER: ${{ matrix.browser }}
+        run: npm run e2e
+        working-directory: web
+      # The platform logs explain a failure that the report alone does not.
+      - name: Show the platform logs on failure
+        if: failure()
+        run: docker compose --file api/deploy/compose.yaml logs --tail 300
+      - name: Keep the report and the pictures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-${{ matrix.browser }}
+          path: |
+            web/playwright-report
+            web/test-results
+          retention-days: 7
+          if-no-files-found: ignore
