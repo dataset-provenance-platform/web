@@ -1,6 +1,8 @@
 /** Field rules. They repeat the backend's, so that errors appear before anything is sent. */
 import { z } from "zod";
 
+import { COMMON_PASSWORDS } from "./common-passwords";
+
 const EMAIL_INSIDE = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 const ADDRESS =
   /(https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(com|org|net|edu|gov|io|et|info|co|me|app|dev)\b/i;
@@ -51,12 +53,45 @@ export const email = text(1, 254).regex(
   "Enter a valid email address, such as name@example.com.",
 );
 
+export const TOO_COMMON_PASSWORD =
+  "This password is one of the most common ones. Choose something harder to guess.";
+export const PASSWORD_HAS_IDENTITY = "Do not use your name or email address in the password.";
+
 export const newPassword = z
   .string()
   .min(8, "Use 8 to 64 characters.")
   .max(64, "Use 8 to 64 characters.")
   .regex(/\p{L}/u, "Use at least one letter and one digit.")
-  .regex(/\d/, "Use at least one letter and one digit.");
+  .regex(/\d/, "Use at least one letter and one digit.")
+  .refine((value) => !COMMON_PASSWORDS.has(value.toLowerCase()), TOO_COMMON_PASSWORD);
+
+/**
+ * Whether the password contains the name or the first part (before @) of the email address. Parts
+ * shorter than four characters are ignored, so a common short word does not refuse a fine password.
+ * The name and email are known only in the forms that ask for them, so this is checked there.
+ */
+export function passwordHasIdentity(
+  password: string,
+  identity: { fullName: string; email: string },
+): boolean {
+  const lowered = password.toLowerCase();
+  const local = identity.email.split("@", 1)[0]?.toLowerCase() ?? "";
+  const candidates = new Set([
+    local,
+    ...`${identity.fullName.toLowerCase()} ${local}`.split(/[^a-z0-9]+/),
+  ]);
+  return [...candidates].some((token) => token.length >= 4 && lowered.includes(token));
+}
+
+/** Adds the name/email issue on the password field. Use in a form that has all three. */
+export function checkPasswordIdentity(
+  data: { password: string; fullName: string; email: string },
+  context: z.RefinementCtx,
+): void {
+  if (passwordHasIdentity(data.password, data)) {
+    context.addIssue({ code: "custom", message: PASSWORD_HAS_IDENTITY, path: ["password"] });
+  }
+}
 
 export const wholeNumber = (minimum: number, maximum: number) =>
   z.coerce
